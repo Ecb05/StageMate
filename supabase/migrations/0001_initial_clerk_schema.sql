@@ -135,6 +135,18 @@ alter table public.setlist_songs enable row level security;
 alter table public.song_assets enable row level security;
 alter table public.processing_jobs enable row level security;
 
+-- Make policy creation repeatable if this migration is re-run.
+drop policy if exists "profile owner access" on public.profiles;
+drop policy if exists "song owner access" on public.songs;
+drop policy if exists "song versions owner access" on public.song_versions;
+drop policy if exists "sections owner access" on public.song_sections;
+drop policy if exists "lyrics owner access" on public.lyric_lines;
+drop policy if exists "chords owner access" on public.chord_placements;
+drop policy if exists "setlist owner access" on public.setlists;
+drop policy if exists "setlist song owner access" on public.setlist_songs;
+drop policy if exists "asset owner access" on public.song_assets;
+drop policy if exists "processing job owner access" on public.processing_jobs;
+
 create policy "profile owner access" on public.profiles for all to authenticated
   using (clerk_user_id = (select auth.jwt() ->> 'sub'))
   with check (clerk_user_id = (select auth.jwt() ->> 'sub'));

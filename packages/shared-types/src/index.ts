@@ -1,0 +1,13 @@
+export type LanguageCode="te"|"hi"|"ta"|"kn"|"ml"|"bn"|"mr"|"gu"|"pa"|string;
+export type SongSourceType="manual"|"upload"|"provider"|"import";
+export interface Song{id:string;ownerId:string;title:string;artist?:string;album?:string;languageCode:LanguageCode;sourceType:SongSourceType;createdAt:string;updatedAt:string;}
+export interface SongVersion{id:string;songId:string;name:string;originalKey?:string;capo:number;instrument:string;}
+export type SectionType="intro"|"verse"|"pre_chorus"|"chorus"|"bridge"|"interlude"|"outro"|"other";
+export interface SongSection{id:string;versionId:string;title:string;sectionType:SectionType;position:number;}
+export type ChordSource="manual"|"ai_suggested"|"imported";
+export interface ChordPlacement{id:string;lyricLineId:string;chordSymbol:string;tokenIndex:number;source:ChordSource;confidence?:number;isConfirmed:boolean;}
+export interface LyricLine{id:string;sectionId:string;position:number;nativeText:string;romanText?:string;translationText?:string;languageCode:LanguageCode;chords:ChordPlacement[];}
+export interface Setlist{id:string;ownerId:string;name:string;description?:string;eventDate?:string;songs:SetlistSong[];}
+export interface SetlistSong{id:string;setlistId:string;songId:string;songVersionId?:string;position:number;performanceKey?:string;capoOverride?:number;performanceNotes?:string;}
+export type LanguageMode="native"|"roman"|"both";
+export interface PerformanceState{setlistId:string;currentSongIndex:number;currentSectionIndex:number;isPlaying:boolean;scrollSpeed:number;fontSize:number;languageMode:LanguageMode;transposeSemitones:number;}
